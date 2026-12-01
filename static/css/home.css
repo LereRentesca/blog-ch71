@@ -1,0 +1,9 @@
+body { 
+    background-color: rgb(93, 127, 35);
+}
+
+h1 { 
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    font-weight: bolder;
+}

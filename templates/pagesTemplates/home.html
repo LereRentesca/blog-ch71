@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+
+{% block title %}
+Home
+{% endblock %}
+
+{% block content %}
+<h1>Home Page using DTL!</h1>
+<p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Nisi velit aspernatur sapiente rerum animi distinctio cumque atque ab assumenda incidunt? Facere repellat mollitia atque pariatur eum veritatis minus vero quidem, harum corrupti. Perferendis, cumque accusamus. Maiores quis possimus eius labore quo iusto corrupti nesciunt neque repellendus cumque odio nemo tenetur, eveniet dolore dicta reiciendis quas nam hic tempore ipsa ab ullam quidem aliquam consectetur. Omnis eaque accusantium voluptates voluptatibus provident porro aperiam maxime exercitationem aliquid deleniti? Accusamus culpa iste doloribus itaque eaque libero illo, quisquam laborum deleniti! Fuga vel laborum animi id laudantium, error odio sit incidunt veniam dignissimos voluptates, placeat sint, odit magni. Quaerat reprehenderit nisi voluptates earum fugiat enim cupiditate repellendus pariatur cumque minus dolor veritatis porro id optio ab, excepturi cum odit magni hic eius vel quis! Veniam, ab magni fuga accusantium vero soluta, esse quod quia dolorum, aliquid labore unde natus quas deserunt iste qui at totam? Doloremque provident ab laboriosam quia officiis aliquid nostrum enim velit totam? Nisi deleniti pariatur nesciunt et corporis fuga placeat nobis, tempora maxime saepe molestias dolorum architecto, officia in modi vel deserunt sed culpa cupiditate? Cupiditate, animi iure, error nam explicabo sequi doloribus perspiciatis, quasi ad deleniti quo reiciendis id! Distinctio nemo fugit obcaecati molestiae?</p>
+<img width="500" src="{% static 'images/example.jpg' %}" alt="Blog System">
+<hr/>
+<p>Name: {{ name }}</p>
+<p>Address: {{ address }}</p>
+<p>Email: {{ email }}</p>
+{% endblock %}
+
+{% block js %}
+    <script src="{% static 'js/home.js' %}"></script>
+{% endblock %}
