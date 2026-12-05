@@ -18,9 +18,27 @@
         <li class="nav-item">
           <a class="nav-link" href="{% url 'post_list' %}">Posts</a>
         </li>
+        {% if user.is_authenticated %}
         <li class="nav-item">
           <a class="nav-link" href="{% url 'post_new' %}">Create New Post</a>
         </li>
+        <li class="nav-item">
+          <form action="{% url 'logout' %}" method="post">
+            {% csrf_token %}
+            <input type="submit" value="Log Out" class="nav-link">
+          </form>
+        </li>
+        <li class="nav-item">
+          <span class="badge rounded-pill text-bg-success">{{ user.username }}</span>
+        </li>
+        {% else %}
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'login' %}">Log In</a>
+        </li>
+        <li class="nav-item">
+          <a href="{% url 'signup' %}" class="nav-link">Sign Up</a>
+        </li>
+        {% endif %}
       </ul>
     </div>
   </div>
