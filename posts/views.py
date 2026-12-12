@@ -8,7 +8,8 @@ from django.views.generic import (
     View
 )
 from django.urls import reverse_lazy, reverse
-from .models import Post, Status
+from .models import Post, Status, Comment
+from .forms import CommentForm
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.views.generic.detail import SingleObjectMixin
 
@@ -57,10 +58,45 @@ class PostDraftListView(ListView):
         context["status"] = "My Drafts Posts"
         return context
 
+# ------------- Comment Section ----------------------new
+class PostView(View):
+    def get(self, request, *args, **kwargs):
+        view = PostDetailView.as_view()
+        return view(request, *args, **kwargs)
+    
+    def post(self, request, *args, **kwargs):
+        view = PostCommentFormView.as_view()
+        return view(request, *args, **kwargs)
+
 class PostDetailView(LoginRequiredMixin, DetailView): # GET Request -> Single object
     template_name = "postsTemplates/detail.html"
     model = Post
     context_object_name = "post"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["form"] = CommentForm()
+        context["comments"] = self.object.comments.all()
+        return context
+    
+class PostCommentFormView(SingleObjectMixin, FormView): # POST Request -> Create Comment and CommentPost record
+    template_name = "postsTemplates/detail.html"
+    form_class = CommentForm
+    model = Post
+
+    def post(self, request, *args, **kwargs):
+        self.object = self.get_object()
+        return super().post(request, *args, **kwargs)
+    
+    def form_valid(self, form):
+        comment = form.save(commit=False)
+        comment.author = self.request.user
+        comment.save() # needs a  PK before the many-to-many .add below works
+        comment.posts.add(self.object)
+        return super().form_valid(form)
+    
+    def get_success_url(self):
+        return reverse("post_detail", kwargs={"pk":self.object.pk})
     
 # ----------------------------------------------------
 
